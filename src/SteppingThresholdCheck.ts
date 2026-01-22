@@ -9,17 +9,17 @@ export interface  SteppingThresholdCheckOptions extends ThresholdCheckOptions {
      *  What is the step over the threshold that would count as additional successes?
      *  @default 1
      */
-    step: number;
+    step?: number;
 }
 
 export class SteppingThresholdCheck extends ThresholdCheck implements CheckLike {
 
-    private steppingOptions: SteppingThresholdCheckOptions;
+    private steppingOptions: Required<SteppingThresholdCheckOptions>;
 
     constructor(options: SteppingThresholdCheckOptions) {
         super(options);
         this.steppingOptions = {
-            ...options,
+            ...this.options,
             step: options.step !== undefined ? options.step : 1
         };
     }
