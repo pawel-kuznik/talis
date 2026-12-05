@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { ValueDistribution } from "./ValueDistribution";
 
 /**
@@ -8,9 +9,10 @@ import { ValueDistribution } from "./ValueDistribution";
 export interface DiceLike {
 
     /**
-     *  Roll the dice and get one specific number.  
+     *  Roll the dice and get one specific number. Pass a random number
+     *  generator to make the roll reproducible.
      */
-    roll(): number;
+    roll(rng?: RNG): number;
 
     /**
      *  The possible values the dice can roll.

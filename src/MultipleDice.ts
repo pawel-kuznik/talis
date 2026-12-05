@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { Dice } from "./Dice";
 import { DiceLike } from "./DiceLike";
 import { ValueDistribution } from "./ValueDistribution";
@@ -24,10 +25,10 @@ export class MultipleDice implements DiceLike {
     /**
      *  Roll the dice.
      */
-    roll(): number {
+    roll(rng?: RNG): number {
         let result = 0;
         for (let i = 0; i < this._count; i++) {
-            result += this._dice.roll();
+            result += this._dice.roll(rng);
         }
         return result;
     }

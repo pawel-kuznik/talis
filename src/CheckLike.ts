@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { CheckResult } from "./CheckResult";
 import { DiceLike } from "./DiceLike";
 
@@ -12,7 +13,7 @@ export interface CheckLike {
      *  the internal logic. The result is a specialized object that
      *  tell how many successes or failures was in the check result.
      */
-    roll(dice: DiceLike) : CheckResult;
+    roll(dice: DiceLike, rng?: RNG) : CheckResult;
 
     /**
      *  Determine a result based on raw passed value. 

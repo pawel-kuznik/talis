@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { Dice } from "./Dice";
 import { DiceLike } from "./DiceLike";
 import { fixNumber } from "./fixNumber";
@@ -23,9 +24,9 @@ export class DisadvantageDice implements DiceLike {
         return this._dice.possibleValues();
     }
 
-    roll(): number {
-        const resultA = this._dice.roll();
-        const resultB = this._dice.roll();
+    roll(rng?: RNG): number {
+        const resultA = this._dice.roll(rng);
+        const resultB = this._dice.roll(rng);
         return resultA < resultB ? resultA : resultB;
     }
 

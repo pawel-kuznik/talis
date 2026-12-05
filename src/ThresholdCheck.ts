@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { CheckLike } from "./CheckLike";
 import { CheckResult } from "./CheckResult";
 import { DiceLike } from "./DiceLike";
@@ -7,13 +8,13 @@ export interface ThresholdCheckOptions {
      *  Which values should be consider critical failures?
      *  @default []
      */
-    criticalFailures: number[];
+    criticalFailures?: number[];
 
     /**
      *  Which values should be consider critical successes?
      *  @default []
      */
-    criticalSuccesses: number[];
+    criticalSuccesses?: number[];
 
     /**
      *  Which values should be consider as passing values? 
@@ -25,7 +26,7 @@ export interface ThresholdCheckOptions {
      *  as passes?
      *  @default true
      */
-    higherBetter: boolean; 
+    higherBetter?: boolean;
 } 
 
 /**
@@ -34,7 +35,7 @@ export interface ThresholdCheckOptions {
  */
 export class ThresholdCheck implements CheckLike {
 
-    protected options: ThresholdCheckOptions;
+    protected options: Required<ThresholdCheckOptions>;
 
     constructor(options: ThresholdCheckOptions) {
         this.options = {
@@ -50,8 +51,8 @@ export class ThresholdCheck implements CheckLike {
      *  the internal logic. The result is a specialized object that
      *  tell how many successes or failures was in the check result.
      */
-    roll(dice: DiceLike): CheckResult {
-        const rollValue = dice.roll();
+    roll(dice: DiceLike, rng?: RNG): CheckResult {
+        const rollValue = dice.roll(rng);
         return this.determineResult(rollValue);
     }
 

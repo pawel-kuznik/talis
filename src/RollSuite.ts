@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { DiceLike } from "./DiceLike";
 import { RollSuiteResult } from "./RollSuiteResult";
 import { ValueDistribution } from "./ValueDistribution";
@@ -45,17 +46,17 @@ export class RollSuite {
     /**
      *  Roll the suite.
      */
-    roll(): number {
-        return this._dice.roll();
+    roll(rng?: RNG): number {
+        return this._dice.roll(rng);
     }
 
-    run(repeats: number = 1000) : RollSuiteResult {
+    run(repeats: number = 1000, rng?: RNG) : RollSuiteResult {
 
         const result : { [ key: number ]: number } = { };
         
         for (let i = 0; i < repeats; i++) {
 
-            const localResult = this.roll();
+            const localResult = this.roll(rng);
 
             if (!(localResult in result)) result[localResult] = 0;            
             result[localResult] += 1;
