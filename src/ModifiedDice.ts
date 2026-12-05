@@ -1,3 +1,4 @@
+import { RNG } from "@pawel-kuznik/predictable";
 import { Dice } from "./Dice";
 import { DiceLike } from "./DiceLike";
 import { DiceModifier } from "./DiceModifier";
@@ -86,8 +87,8 @@ export class ModifiedDice implements DiceLike {
     /**
      *  Roll the dice and get one specific number.
      */
-    roll(): number {
-        return this._modifier.modify(this._dice.roll());
+    roll(rng?: RNG): number {
+        return this._modifier.modify(this._dice.roll(rng));
     }
 
     /**

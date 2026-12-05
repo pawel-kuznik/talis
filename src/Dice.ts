@@ -1,3 +1,5 @@
+import { RNG } from "@pawel-kuznik/predictable";
+import { defaultRNG } from "./defaultRNG";
 import { DiceLike } from "./DiceLike";
 import { fixNumber } from "./fixNumber";
 import { ValueDistribution } from "./ValueDistribution";
@@ -64,8 +66,8 @@ export class Dice implements DiceLike {
     /**
      *  Roll the number of dice.
      */
-    roll() : number {
-        return Math.floor(1 + (Math.random() * this.sides));
+    roll(rng: RNG = defaultRNG) : number {
+        return rng.next(1, this.sides);
     }
 
     /**
